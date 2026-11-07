@@ -3,7 +3,7 @@ import type { Day, Family } from "../src/data";
 
 export const FAMILIES: Family[] = [
   { id: "wang", name: "Wang", label: "王家", flights: ["去 JL96 12/26 松山 09:00 → 羽田 T3 12:50"] },
-  { id: "chen", name: "Chen", label: "陳家", flights: [] },
+  { id: "chen", name: "Alex", label: "陳家", flights: [] },
   { id: "lin", name: "Emma", label: "林家", flights: [] },
   { id: "nina", name: "Nina", label: "張家", flights: [] },
 ];
