@@ -24,6 +24,7 @@ import { contentPatch, sharedFamilies, syncShared } from "../shared";
 import { PocketPick, SaveToPocket } from "./PocketView";
 import { pocketApi, pocketKey, refreshPocket } from "../pocket";
 import type { PocketPlace } from "../pocket";
+import { LegExtra } from "./LegExtra";
 import { t, tr, wk } from "../i18n";
 
 function Copy({ value }: { value: string }) {
@@ -473,11 +474,12 @@ export function DetailSheet({ day: day0, stop: stop0, arrive: arrive0, onClose }
               <SplitPanel day={day} stop={stop} />
               <SharedPanel day={day} stop={stop} onGone={onClose} />
               <StopPeople day={day} stop={stop} />
-              {arrive && <div className="sec"><h4>{t("怎麼去")}</h4><p>{arrive.txt}</p></div>}
+              {arrive && <div className="sec"><h4>{t("怎麼去")}</h4><p>{arrive.txt}</p><LegExtra leg={arrive} /></div>}
               {(departLeg || nextStop) && (
                 <div className="sec">
                   <h4>{t("接下來")}</h4>
                   {departLeg && <p><ModeIcon mode={departLeg.leg} /> {departLeg.txt}</p>}
+                  {departLeg && <LegExtra leg={departLeg} />}
                   {departLeg?.leg === "flight" && <FlightStatus text={departLeg.txt} date={day.id} />}
                   {nextStop && <p className="muted">{t("下一站 {time} {name}", { time: nextStop.t, name: nextStop.n })}</p>}
                 </div>

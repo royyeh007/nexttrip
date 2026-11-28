@@ -11,6 +11,8 @@ import { DayWeatherPanel } from "./Weather";
 import type { WeatherState } from "../useWeather";
 import type { Day, Family, Leg, Stop } from "../data";
 import { LegSheet } from "./LegSheet";
+import { LegExtra } from "./LegExtra";
+import { hasLegExtra } from "../legNotes";
 import { MODE, dayRouteURL, dirURL, linkLegs } from "../maps";
 import type { LinkedLeg } from "../maps";
 import { DownloadIcon, ModeIcon, RouteIcon } from "../icons";
@@ -34,6 +36,7 @@ function LegRow({ leg, done, date, onEdit }: { leg: LinkedLeg; done?: boolean; d
         <span className="rail" />
         <div className="flightwrap">
           <FlightCard text={leg.txt} date={date} />
+          <LegExtra leg={leg} />
           {onEdit && <button type="button" className="link legflightedit" onClick={onEdit}><MenuIcon name="rename" size={14} />{t("改這段交通")}</button>}
         </div>
       </li>
@@ -49,24 +52,26 @@ function LegRow({ leg, done, date, onEdit }: { leg: LinkedLeg; done?: boolean; d
     </>
   );
   const canLink = travel && leg.from && leg.to && leg.from !== leg.to;
+  const main = onEdit ? (
+    // editable: the text opens the editor, the route link stays a link of its own
+    <span className="legbox legrow">
+      <button type="button" className="legedit" onClick={onEdit} aria-label={t("改交通：{txt}", { txt: leg.txt })}>{inner}</button>
+      {canLink && <a className="go" href={dirURL(leg.from!, leg.to!, travel)} target="_blank" rel="noopener" aria-label={t("{mode}路線：{txt}", { mode: label, txt: leg.txt })}>{t("路線 ↗")}</a>}
+    </span>
+  ) : canLink ? (
+    <a href={dirURL(leg.from!, leg.to!, travel)} target="_blank" rel="noopener" aria-label={t("{mode}路線：{txt}", { mode: label, txt: leg.txt })}>
+      {inner}
+      <span className="go">{t("路線 ↗")}</span>
+    </a>
+  ) : (
+    <span className="legbox">{inner}</span>
+  );
   return (
     <li className={`leg${done ? " done" : ""}`}>
       <span />
       <span className="rail" />
-      {onEdit ? (
-        // editable: the text opens the editor, the route link stays a link of its own
-        <span className="legbox legrow">
-          <button type="button" className="legedit" onClick={onEdit} aria-label={t("改交通：{txt}", { txt: leg.txt })}>{inner}</button>
-          {canLink && <a className="go" href={dirURL(leg.from!, leg.to!, travel)} target="_blank" rel="noopener" aria-label={t("{mode}路線：{txt}", { mode: label, txt: leg.txt })}>{t("路線 ↗")}</a>}
-        </span>
-      ) : canLink ? (
-        <a href={dirURL(leg.from!, leg.to!, travel)} target="_blank" rel="noopener" aria-label={t("{mode}路線：{txt}", { mode: label, txt: leg.txt })}>
-          {inner}
-          <span className="go">{t("路線 ↗")}</span>
-        </a>
-      ) : (
-        <span className="legbox">{inner}</span>
-      )}
+      {/* a note or pictures (ticket pickup code, QR code): under the leg, for everyone */}
+      {hasLegExtra(leg) ? <div className="legcol">{main}<LegExtra leg={leg} /></div> : main}
     </li>
   );
 }

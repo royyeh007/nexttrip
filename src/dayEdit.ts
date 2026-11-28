@@ -3,6 +3,7 @@ import type { Day, Item, Leg, Stop } from "./data";
 import { toMinutes } from "./now";
 import { supabase } from "./supabase";
 import { t } from "./i18n";
+import { legPhotosIn, sweepLegPhotos } from "./legNotes";
 
 /** Same row of `days` (same date and same fam set)? */
 export const sameDayRow = (a: Day, b: Day) => a.id === b.id && JSON.stringify(a.fam ?? null) === JSON.stringify(b.fam ?? null);
@@ -43,6 +44,10 @@ export async function editDayItems(tripId: string, day: Day, mutate: (items: Ite
     .eq("id", fresh.id as string).eq("updated_at", fresh.updated_at as string).select("id");
   if (error) return t(error.message);
   if (!saved?.length) return t("剛剛有人也改了這一天，請再按一次");
+  // pictures on a transport leg that this change dropped (leg removed, picture removed): delete the files too
+  const after = new Set(legPhotosIn(next));
+  const gone = legPhotosIn(fresh.items as Item[]).filter((p) => !after.has(p));
+  if (gone.length) await sweepLegPhotos(tripId, gone);
   return null;
 }
 

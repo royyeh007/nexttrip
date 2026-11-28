@@ -7,6 +7,7 @@ import { invoke, supabase } from "../supabase";
 import { useTrip } from "../trip";
 import { fillTripDays } from "../days";
 import { whereDay } from "../dayEdit";
+import { keepLegExtras } from "../legNotes";
 import { t, tr, wk } from "../i18n";
 
 export const STATUS: Record<UploadRow["status"], string> = { pending: t("等你確認"), approved: t("已更新"), rejected: t("已取消"), failed: t("解析失敗") };
@@ -53,7 +54,7 @@ export async function applyProposal(id: string, p: Proposal, tripId: string, day
     // keep notes people wrote on stops that still exist (matched by name), and the map search string:
     // the chat doesn't see q (saves tokens) and leaves it empty for stops it kept, so take the old one
     const existing = days.find((d) => d.id === day.id && (fam ? d.fam?.includes(p.family_id) : !d.fam)) ?? days.find((d) => d.id === day.id);
-    const items = day.items.map((it) => {
+    const mapped = day.items.map((it) => {
       if (isLeg(it)) return it;
       const prev = existing?.items.find((e): e is Stop => !isLeg(e) && e.n === it.n);
       // a stop shared with other families: the AI only decides where it sits in our day; its content stays exactly as it is,
@@ -63,6 +64,8 @@ export async function applyProposal(id: string, p: Proposal, tripId: string, day
       const keep = { q, ...(prev?.ll ? { ll: prev.ll } : {}), ...(prev?.ref ? { ref: prev.ref } : {}), ...(prev?.memo?.length ? { memo: prev.memo } : {}), ...(prev?.people ? { people: prev.people } : {}), ...(prev?.par ? { par: prev.par } : {}) };
       return { ...it, ...keep };
     });
+    // notes and pictures on the transport legs (ticket pickup code…): the AI's version has none, keep the ones already there
+    const items = keepLegExtras(mapped, existing?.items);
     const { d, w } = dateOf(day.id);
     const { error } = await supabase.from("days").upsert(
       { trip_id: tripId, date_id: day.id, fam, d, w, city: day.city, title: day.title, hotel: day.hotel, items, updated_at: now },

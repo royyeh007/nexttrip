@@ -1538,3 +1538,20 @@ button,a,summary,label,select,input,.btn,.chip{touch-action:manipulation}
 .pocketpicklist .phead:hover{border-color:var(--ai)}
 .pocketpicklist .note{margin:0}
 .pshared{margin-bottom:14px}
+
+/* 交通的備註和照片（取票代碼、QR code）：行程上直接看得到；編輯在「改交通」裡 */
+.legcol{min-width:0;display:grid}
+.legextra{min-width:0;margin:0 0 4px;padding:6px 8px;border-left:3px solid var(--line);background:color-mix(in srgb,var(--paper) 88%,transparent);border-radius:0 10px 10px 0;display:grid;gap:6px}
+.legnote{margin:0;font-size:.82rem;line-height:1.5;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text}
+.legphotos{display:flex;flex-wrap:wrap;gap:8px}
+.legphotos .pthumb{width:64px;height:64px;border-radius:8px}
+.legphotos .pthumb img{object-fit:contain}
+.sheet .legextra{margin-top:6px}
+.famcol .legphotos .pthumb{width:44px;height:44px}
+.famcol .legnote{font-size:.76rem}
+.leg.done .legextra{opacity:1}
+.legphotoedit{grid-column:1/-1;margin-top:10px}
+.legphotoedit .lab{font-size:.84rem;color:var(--muted);margin-bottom:6px}
+.legphotoedit .note{margin:8px 0 0}
+.sheet .editor label.full textarea{font:inherit;font-size:16px;width:100%;box-sizing:border-box;resize:vertical}
+@media print{.legphotos{display:none}}
