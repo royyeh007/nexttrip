@@ -6,6 +6,8 @@ import { Fragment, useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import type { InfoBlock } from "./data";
 import { t } from "./i18n";
+import { ownImagePath } from "./images";
+import { loadPhoto, usePhoto } from "./photoStore";
 
 interface Item { text: string; sub: string[] }
 type Block =
@@ -101,9 +103,34 @@ export function inline(text: string): ReactNode[] {
 
 /** A small picture next to the text; tap to see it big. The one Lightbox lives in App and listens for this event. */
 function Thumb({ src, alt }: { src: string; alt: string }) {
+  const title = alt ? t("{alt}（點一下放大）", { alt }) : t("點一下放大");
+  const own = ownImagePath(src);
+  if (own) return <PhotoThumb path={own} alt={alt} className="thumb" title={title} />;
   return (
-    <button type="button" className="thumb" onClick={() => openImage(src, alt)} title={alt ? t("{alt}（點一下放大）", { alt }) : t("點一下放大")}>
+    <button type="button" className="thumb" onClick={() => openImage(src, alt)} title={title}>
       <img src={src} alt={alt} loading="lazy" decoding="async" referrerPolicy="no-referrer" />
+    </button>
+  );
+}
+/**
+ * One of our own uploaded pictures (a path in the bucket) as a thumbnail that opens big. Only members of that trip can read the file,
+ * so it is downloaded with the login and shown from memory (src/photoStore.ts); it is fetched when it comes near the screen.
+ */
+export function PhotoThumb({ path, alt, caption = alt, className = "pthumb", title }: { path: string; alt: string; caption?: string; className?: string; title?: string }) {
+  const ref = useRef<HTMLButtonElement>(null);
+  const [near, setNear] = useState(() => typeof IntersectionObserver === "undefined");
+  useEffect(() => {
+    const el = ref.current;
+    if (near || !el) return;
+    const io = new IntersectionObserver((entries) => { if (entries.some((e) => e.isIntersecting)) { setNear(true); io.disconnect(); } }, { rootMargin: "400px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [near]);
+  const url = usePhoto(path, near);
+  const open = () => { loadPhoto(path).then((u) => openImage(u, caption), () => { /* not readable now (offline and never loaded) */ }); };
+  return (
+    <button ref={ref} type="button" className={className} onClick={open} title={title ?? t("點一下放大")}>
+      {url ? <img src={url} alt={alt} decoding="async" /> : <span className="pwait" role="img" aria-label={alt} />}
     </button>
   );
 }

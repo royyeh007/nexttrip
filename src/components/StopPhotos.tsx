@@ -2,9 +2,9 @@ import { useEffect, useRef, useState } from "react";
 import { canEdit } from "../data";
 import type { Day, Stop } from "../data";
 import { editDayItems, findStop } from "../dayEdit";
-import { legPhotoProblem, legPhotoUrl, stopPhotoMax, stopPhotos, sweepLegPhotos, uploadLegPhoto } from "../legNotes";
+import { legPhotoProblem, stopPhotoMax, stopPhotos, sweepLegPhotos, uploadLegPhoto } from "../legNotes";
 import { syncShared } from "../shared";
-import { openImage } from "../md";
+import { PhotoThumb } from "../md";
 import { useTrip } from "../trip";
 import { MenuIcon } from "./Logo";
 import { t } from "../i18n";
@@ -76,9 +76,7 @@ export function StopPhotos({ day, stop }: { day: Day; stop: Stop }) {
       <div className="pthumbs">
         {photos.map((path, i) => (
           <figure key={path}>
-            <button type="button" className="pthumb" onClick={() => openImage(legPhotoUrl(path), t("{name}（{i}／{n}）", { name: stop.n, i: i + 1, n: photos.length }))} title={t("點一下放大")}>
-              <img src={legPhotoUrl(path)} alt={t("{name} 的照片 {i}", { name: stop.n, i: i + 1 })} loading="lazy" decoding="async" />
-            </button>
+            <PhotoThumb path={path} alt={t("{name} 的照片 {i}", { name: stop.n, i: i + 1 })} caption={t("{name}（{i}／{n}）", { name: stop.n, i: i + 1, n: photos.length })} />
             {editable ? <button type="button" className="link danger" disabled={busy} onClick={() => remove(path)}>{t("刪除")}</button> : <figcaption>{i + 1}</figcaption>}
           </figure>
         ))}

@@ -1,6 +1,6 @@
 // 交通那一段的備註和照片（車票的取票代碼、QR code、乘車位置…）。
 // 照片存在 info-images bucket 的 <trip_id>/ 底下（跟「其他資訊」的圖同一個地方），leg.photos 記的是 bucket 裡的路徑。
-// 圖片網址是公開的（檔名是亂數），所以拿掉的照片要真的刪掉。
+// 照片要登入、而且是這個行程的成員才讀得到（src/photoStore.ts）；拿掉的照片要真的刪掉。
 import { isLeg } from "./data";
 import type { Item, Leg, Stop } from "./data";
 import { IMAGE_BUCKET, removeImages, shrink } from "./images";
@@ -51,8 +51,6 @@ export function keepLegExtras(next: Item[], before: Item[] | undefined): Item[] 
     return withLegExtra(it, legNote(m.leg), legPhotos(m.leg));
   });
 }
-
-export const legPhotoUrl = (path: string) => supabase?.storage.from(IMAGE_BUCKET).getPublicUrl(path).data.publicUrl ?? "";
 
 export function legPhotoProblem(f: { name: string; type: string; size: number }, have: number, max = LEG_PHOTOS_MAX): string | null {
   if (have >= max) return t("最多 {n} 張照片，先刪掉一張再加", { n: max });

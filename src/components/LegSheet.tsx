@@ -4,8 +4,8 @@ import { isLeg } from "../data";
 import type { Day, Leg, Mode, Status, Stop } from "../data";
 import { MODE } from "../maps";
 import { editDayItems, findStop } from "../dayEdit";
-import { LEG_NOTE_MAX, LEG_PHOTOS_MAX, legNote, legPhotoProblem, legPhotoUrl, legPhotos, sweepLegPhotos, uploadLegPhoto, withLegExtra } from "../legNotes";
-import { openImage } from "../md";
+import { LEG_NOTE_MAX, LEG_PHOTOS_MAX, legNote, legPhotoProblem, legPhotos, sweepLegPhotos, uploadLegPhoto, withLegExtra } from "../legNotes";
+import { PhotoThumb } from "../md";
 import { MenuIcon } from "./Logo";
 import { t, wk } from "../i18n";
 
@@ -116,9 +116,7 @@ export function LegSheet({ day, leg, next, onClose }: { day: Day; leg: Leg | nul
               <div className="pthumbs">
                 {photos.map((path, i) => (
                   <figure key={path}>
-                    <button type="button" className="pthumb" onClick={() => openImage(legPhotoUrl(path), txt)} title={t("點一下放大")}>
-                      <img src={legPhotoUrl(path)} alt={t("{name} 的照片 {i}", { name: txt || t("交通"), i: i + 1 })} loading="lazy" decoding="async" />
-                    </button>
+                    <PhotoThumb path={path} alt={t("{name} 的照片 {i}", { name: txt || t("交通"), i: i + 1 })} caption={txt} />
                     <button type="button" className="link danger" disabled={busy || uploading} onClick={() => setPhotos((p) => p.filter((x) => x !== path))}>{t("拿掉")}</button>
                   </figure>
                 ))}

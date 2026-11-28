@@ -3,7 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { parseFlightText, resolveDate } from "../supabase/functions/_shared/flightText";
 import { sumUsage, startOfToday } from "../supabase/functions/_shared/usage";
-import { droppedImages, imagePathsIn, stripForeignImages } from "../src/images";
+import { droppedImages, imagePathsIn, ownImagePath, stripForeignImages } from "../src/images";
 import { whereDay } from "../src/dayEdit";
 import { daysFor } from "../src/data";
 import type { Day } from "../src/data";
@@ -29,6 +29,13 @@ test("資訊頁圖片：只認這個行程自己上傳的圖", () => {
   assert.deepEqual(imagePathsIn(body, T), [`${T}/abc123.jpg`]);
   // 想用路徑跳出自己的資料夾：不算
   assert.deepEqual(imagePathsIn(`![x](https://x.supabase.co/storage/v1/object/public/info-images/${T}/../other/a.jpg)`, T), []);
+  // the address in a page's text only says which upload it is: any host, any trip's folder, nothing outside a folder
+  assert.equal(ownImagePath(mine), `${T}/abc123.jpg`);
+  assert.equal(ownImagePath(other), "00000000-0000-0000-0000-000000000000/zzz.jpg");
+  assert.equal(ownImagePath("https://example.com/cat.jpg"), null);
+  assert.equal(ownImagePath(`https://x.supabase.co/storage/v1/object/public/info-images/${T}/a/b.jpg`), null);
+  assert.equal(ownImagePath(`https://x.supabase.co/storage/v1/object/public/info-images/${T}/%E0%A4%A.jpg`), null);
+  assert.equal(ownImagePath("https://x.supabase.co/storage/v1/object/public/pocket-photos/abc/def.jpg"), null);
   // 這一頁拿掉了圖、別頁也沒用到 → 要刪；別頁還在用 → 留著
   assert.deepEqual(droppedImages(body, "圖拿掉了", [], T), [`${T}/abc123.jpg`]);
   assert.deepEqual(droppedImages(body, "圖拿掉了", [`別頁 ![同一張](${mine})`], T), []);

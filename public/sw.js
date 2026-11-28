@@ -10,7 +10,8 @@
 const VERSION = "v1";
 const FONTS = "fonts-v1"; // Google Fonts 的樣式表和字型檔：載過就留著，沒訊號時也是同一個字型
 const PAGE = `page-${VERSION}`, ASSETS = `assets-${VERSION}`, STATIC = `static-${VERSION}`;
-const KEEP = [PAGE, ASSETS, STATIC, FONTS];
+const PHOTOS = "photos-v1"; // 上傳的圖（票券的 QR code…）：App 自己下載、自己存的（src/photoStore.ts），這裡只是不要把它清掉
+const KEEP = [PAGE, ASSETS, STATIC, FONTS, PHOTOS];
 const SCOPE = new URL(self.registration.scope);
 
 self.addEventListener("install", (e) => {

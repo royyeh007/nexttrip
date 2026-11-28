@@ -3,6 +3,8 @@ import type { ReactNode } from "react";
 import { isAuthRetryableFetchError } from "@supabase/supabase-js";
 import type { PostgrestError, Session } from "@supabase/supabase-js";
 import { cache, clearInvite, lastUid, readSignal, rememberUid, setStoredInvite, setStoredTrip, storedInvite, storedTrip, supabase } from "./supabase";
+import { legPhotosIn } from "./legNotes";
+import { forgetPhotos, prefetchPhotos } from "./photoStore";
 import { labelOf as labelIn } from "./data";
 import type { ContactRow, Day, Family, FamilyId, InfoBlock, InfoPage, Member, Membership, TodoRow, Trip } from "./data";
 import type { Card } from "./cards";
@@ -318,6 +320,8 @@ export function TripProvider({ children }: { children: ReactNode }) {
     setTrip((prev) => (infoFailed ? { ...data, info: have.current.trip === id ? prev.info : [] } : data));
     setTripLoaded(true);
     have.current.trip = id;
+    // tickets and QR codes on the itinerary: keep a copy on this phone now, while there is signal
+    prefetchPhotos(legPhotosIn(data.days.flatMap((day) => day.items)));
     if (!infoFailed) cache.set(`trip:${id}`, data);
     sigRef.current = signature({ days: d.data ?? [], todos: (t.data ?? []) as TodoRow[], contacts: (c.data ?? []) as ContactRow[], info: ip.error ? null : (ip.data ?? []), families: (f.data ?? []) as Family[], extras: x.data ?? [] });
     setError(null);
@@ -391,6 +395,7 @@ export function TripProvider({ children }: { children: ReactNode }) {
   const signOut = async () => {
     await supabase?.auth.signOut().catch(() => { /* offline: the local session is cleared below anyway */ });
     cache.clearAll();
+    forgetPhotos();
     have.current = { memberships: false, trip: null };
     setError(null); setSync({ message: null, at: null }); setOfflineUid(null); setSession(null);
     setMemberships([]); setCurrentId(null); setPickerOpen(false); setAccountOpen(null); setViewFam(null); setTrip(EMPTY); setTripLoaded(false); setCards(NO_CARDS);
