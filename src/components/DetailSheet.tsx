@@ -25,6 +25,7 @@ import { PocketPick, SaveToPocket } from "./PocketView";
 import { pocketApi, pocketKey, refreshPocket } from "../pocket";
 import type { PocketPlace } from "../pocket";
 import { LegExtra } from "./LegExtra";
+import { StopPhotos } from "./StopPhotos";
 import { t, tr, wk } from "../i18n";
 
 function Copy({ value }: { value: string }) {
@@ -233,6 +234,10 @@ function StopEditor({ day, stop, arrive, mode, onDone, onCancel }: { day: Day; s
         // notes come from the row as it is now (someone may have added one while this form was open)
         const memo = (items[idx] as Stop).memo;
         const kept = { ...next, ...((items[idx] as Stop).sid ? { sid: (items[idx] as Stop).sid } : {}) };
+        // pictures too: they are added and removed on the stop's own page, never through this form
+        const now = items[idx] as Stop;
+        if (now.photos?.length) kept.photos = now.photos; else delete kept.photos;
+        if (now.photoMax) kept.photoMax = now.photoMax; else delete kept.photoMax;
         out[idx] = memo?.length ? { ...kept, memo } : (() => { const s = { ...kept }; delete s.memo; return s; })();
         const prevIsLeg = idx > 0 && isLeg(out[idx - 1]);
         if (leg && prevIsLeg) out[idx - 1] = { ...(out[idx - 1] as Leg), leg: leg.leg, txt: leg.txt };
@@ -500,6 +505,7 @@ export function DetailSheet({ day: day0, stop: stop0, arrive: arrive0, onClose }
               {info.length > 0 && <div className="sec"><h4>{t("資訊")}</h4><List items={info} /></div>}
               {stop.tips && <div className="sec"><h4>{t("提醒")}</h4><List items={stop.tips} /></div>}
               <CardSection kind={stop.k} date={day.id} />
+              <StopPhotos day={day} stop={stop} />
               <Memos day={day} stop={stop} />
               {!isViewer(member) && (
                 <div className="sec askrow">

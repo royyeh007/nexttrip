@@ -61,7 +61,7 @@ export async function applyProposal(id: string, p: Proposal, tripId: string, day
       // otherwise our copy would stop matching the other families' (those are changed together, from the stop's own page)
       if (prev?.sid) return prev;
       const q = it.q || prev?.q || it.n;
-      const keep = { q, ...(prev?.ll ? { ll: prev.ll } : {}), ...(prev?.ref ? { ref: prev.ref } : {}), ...(prev?.memo?.length ? { memo: prev.memo } : {}), ...(prev?.people ? { people: prev.people } : {}), ...(prev?.par ? { par: prev.par } : {}) };
+      const keep = { q, ...(prev?.ll ? { ll: prev.ll } : {}), ...(prev?.ref ? { ref: prev.ref } : {}), ...(prev?.memo?.length ? { memo: prev.memo } : {}), ...(prev?.photos?.length ? { photos: prev.photos } : {}), ...(prev?.photoMax ? { photoMax: prev.photoMax } : {}), ...(prev?.people ? { people: prev.people } : {}), ...(prev?.par ? { par: prev.par } : {}) };
       return { ...it, ...keep };
     });
     // notes and pictures on the transport legs (ticket pickup code…): the AI's version has none, keep the ones already there

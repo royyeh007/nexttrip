@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { hasLegExtra, keepLegExtras, legPhotoProblem, legPhotos, legPhotosIn, withLegExtra } from "../src/legNotes";
+import { hasLegExtra, keepLegExtras, legPhotoProblem, legPhotos, legPhotosIn, stopPhotoMax, stopPhotos, withLegExtra } from "../src/legNotes";
 import type { Item, Leg, Stop } from "../src/data";
 
 const T = "6f1d2c3b-4a5e-4f60-9b7c-8d9e0f1a2b3c";
@@ -55,4 +55,19 @@ test("交通照片：HEIC、不是圖片、太大、超過三張會擋", () => {
   assert.ok(legPhotoProblem({ name: "a.HEIC", type: "", size: 1000 }, 0));
   assert.ok(legPhotoProblem({ name: "a.pdf", type: "application/pdf", size: 1000 }, 0));
   assert.ok(legPhotoProblem({ name: "a.jpg", type: "image/jpeg", size: 26 * 1024 * 1024 }, 0));
+});
+
+test("地點的照片：平常三張，特例的地點可以更多（最多 20），刪照片時地點的也算在用", () => {
+  const paths = Array.from({ length: 25 }, (_, i) => `${T}/stop${String(i).padStart(6, "0")}aa.png`);
+  assert.equal(stopPhotoMax({}), 3);
+  assert.equal(stopPhotoMax({ photoMax: 12 }), 12);
+  assert.equal(stopPhotoMax({ photoMax: 99 }), 20);
+  assert.equal(stopPhotoMax({ photoMax: 1 }), 3);
+  assert.equal(stopPhotoMax({ photoMax: "12" as unknown as number }), 3);
+  assert.equal(stopPhotos({ photos: paths }).length, 3);
+  assert.equal(stopPhotos({ photos: paths, photoMax: 12 }).length, 12);
+  assert.deepEqual(stopPhotos({ photos: ["https://evil.example/a.png", paths[0]] }), [paths[0]]);
+  assert.deepEqual(legPhotosIn([{ ...stop("9:30", "猴子"), photos: [paths[0]] }, { leg: "walk", txt: "走", photos: [paths[1]] }]), [paths[0], paths[1]]);
+  assert.equal(legPhotoProblem({ name: "a.png", type: "image/png", size: 10 }, 3, 12), null);
+  assert.ok(legPhotoProblem({ name: "a.png", type: "image/png", size: 10 }, 12, 12));
 });

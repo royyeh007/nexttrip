@@ -1555,3 +1555,7 @@ button,a,summary,label,select,input,.btn,.chip{touch-action:manipulation}
 .legphotoedit .note{margin:8px 0 0}
 .sheet .editor label.full textarea{font:inherit;font-size:16px;width:100%;box-sizing:border-box;resize:vertical}
 @media print{.legphotos{display:none}}
+/* 地點的照片（門票 QR code）：詳細頁裡，縮圖用完整顯示不裁切 */
+.stopphotos .pthumb img,.legphotoedit .pthumb img{object-fit:contain}
+.stopphotos figcaption{font-size:.74rem;color:var(--muted)}
+.stopphotos .note{margin:8px 0 0}
