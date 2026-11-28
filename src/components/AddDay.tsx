@@ -46,7 +46,7 @@ export function AddDay({ family, onDone }: { family: Family; onDone: (dateId?: s
           {used.length > 1 && <span className="chips">{used.map((c) => <button key={c} type="button" className="chip-btn" aria-pressed={c === city} onClick={() => setCity(c)}>{c}</button>)}</span>}
         </label>
         <label>{t("標題（可空）")}<input value={title} onChange={(e) => setTitle(e.target.value)} placeholder={t("例：提早到東京・迪士尼")} /></label>
-        <label>{t("那晚住哪（可空）")}<input value={hotel} onChange={(e) => setHotel(e.target.value)} placeholder={t("例：Tokyo Station Hotel")} /></label>
+        <label>{t("那晚住哪（可空）")}<input value={hotel} onChange={(e) => setHotel(e.target.value)} placeholder={t("例：東京車站飯店")} /></label>
       </div>
       <div className="actions">
         <button type="button" className="btn primary" onClick={submit} disabled={busy}>{busy ? t("加入中…") : t("加入這一天")}</button>

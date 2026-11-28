@@ -78,7 +78,7 @@ function AccountView() {
             <h3>{t("顯示名稱")}</h3>
             <p className="note">{t("好友清單和你收到、送出的邀請裡，別人看到的是這個名字。每個行程裡的名字可以另外改（帳號選單 → 改我的名字）。")}</p>
             <div className="addrow pair">
-              <input value={name} onChange={(e) => setName(e.target.value)} maxLength={40} placeholder={t("例：Sam")} aria-label={t("顯示名稱")} />
+              <input value={name} onChange={(e) => setName(e.target.value)} maxLength={40} placeholder={t("例：大明")} aria-label={t("顯示名稱")} />
               <button type="button" className="btn" disabled={busy || name.trim() === profile.name} onClick={() => run(async () => { await friendsApi.setName(name.trim()); return t("已儲存"); })}>{t("儲存")}</button>
             </div>
           </div>
@@ -243,7 +243,7 @@ function InvitationCard({ inv, onJoined }: { inv: TripInvitation; onJoined: (tri
             <option value="new">{t("＋ 新的一家")}</option>
           </select>
         </label>
-        {fam === "new" && <label>{t("新的一家叫什麼")}<input value={newFam} onChange={(e) => setNewFam(e.target.value)} maxLength={40} placeholder={t("例：張家")} /></label>}
+        {fam === "new" && <label>{t("新的一家叫什麼")}<input value={newFam} onChange={(e) => setNewFam(e.target.value)} maxLength={40} placeholder={t("例：陳家")} /></label>}
         <label>{t("你在這個行程裡的名字")}<input value={name} onChange={(e) => setName(e.target.value)} maxLength={40} /></label>
       </div>
       <div className="actions">

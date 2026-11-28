@@ -28,6 +28,7 @@ dist-ssr
 .env.*
 !.env.example
 seed/trip.ts
+seed/info.json
 seed/.build
 seed/assets
 supabase/.temp

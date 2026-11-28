@@ -1,4 +1,4 @@
--- 日本行程：資料表、權限（RLS）、邀請加入、Storage。
+-- 行程網站：資料表、權限（RLS）、邀請加入、Storage。
 -- 原則：網頁本身是公開的空殼，行程只有登入且加入某一家的人才讀得到；加入後各家的行程互相都看得到。
 
 create extension if not exists pgcrypto;

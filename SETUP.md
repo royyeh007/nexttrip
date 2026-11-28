@@ -12,7 +12,7 @@ Claude 的 API key 只放在 Supabase 的 Edge Function 裡，不會出現在 re
 ## 2. Google 登入
 
 1. https://console.cloud.google.com → 建一個專案 → **APIs & Services → OAuth consent screen**：
-   User type 選 External，填 App 名稱（例如「日本行程」）和你的 email。
+   User type 選 External，填 App 名稱（例如「家庭旅行」）和你的 email。
    做完按 **Publish app**（只用基本資料，不需要 Google 審核）。不 Publish 的話只有列在 Test users 的 email 能登入。
 2. **Credentials → Create credentials → OAuth client ID** → Web application。
    Authorized redirect URIs 加：`https://<ref>.supabase.co/auth/v1/callback`。

@@ -1,5 +1,5 @@
 -- 多個行程（trips）：每個行程有自己的家庭、成員、日子、待辦、聯絡、上傳、聊天。
--- 既有資料全部歸到「日本行程」這個 trip；日期 id 從 dMMDD 改成 YYYY-MM-DD（才能跨年份、跨行程）。
+-- 既有資料全部歸到第一個 trip；日期 id 從 dMMDD 改成 YYYY-MM-DD（才能跨年份、跨行程）。
 -- 流程：登入 → 選行程／建立行程／用邀請碼加入 → 進入行程。建立行程的人是該行程的管理員。
 
 create table public.trips (
@@ -16,7 +16,7 @@ create table public.trips (
 );
 
 insert into public.trips (id, name, start_date, end_date, place, tz, settings) values (
-  '6f1d2c3b-4a5e-4f60-9b7c-8d9e0f1a2b3c', '日本行程', '2026-12-26', '2027-01-02', '日本・東京、京都', 'Asia/Tokyo',
+  '6f1d2c3b-4a5e-4f60-9b7c-8d9e0f1a2b3c', '第一個行程', '2026-12-26', '2027-01-02', '日本', 'Asia/Tokyo',
   '{}'::jsonb
 );
 
@@ -75,7 +75,7 @@ begin
   end loop;
 end $$;
 
--- ---------- 每張表加 trip_id，既有資料歸到日本行程 ----------
+-- ---------- 每張表加 trip_id，既有資料歸到第一個行程 ----------
 alter table public.families add column trip_id uuid references public.trips (id) on delete cascade;
 update public.families set trip_id = '6f1d2c3b-4a5e-4f60-9b7c-8d9e0f1a2b3c';
 alter table public.families alter column trip_id set not null;

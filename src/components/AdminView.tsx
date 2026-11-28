@@ -153,7 +153,7 @@ function Invites() {
             {[3, 7, 14, 30, 60].map((d) => <option key={d} value={d}>{t("{n} 天", { n: d })}</option>)}
           </select>
         </label>
-        <label>{t("備註（可空）")}<input value={note} onChange={(e) => setNote(e.target.value)} placeholder={t("例：給 林家")} maxLength={80} /></label>
+        <label>{t("備註（可空）")}<input value={note} onChange={(e) => setNote(e.target.value)} placeholder={t("例：給陳家")} maxLength={80} /></label>
       </div>
       {role === "admin" && <p className="note">{t("管理員邀請預設只能用 1 次、7 天後失效：拿到連結的人可以改所有人的行程、刪掉整個行程。對方加入後這個連結就沒用了。")}</p>}
       <button type="button" className="btn primary" onClick={create} disabled={busy}>{busy ? t("產生中…") : t("產生新的邀請連結")}</button>
@@ -230,7 +230,7 @@ function Families() {
         </div>
       ))}
       <div className="addrow pair">
-        <input value={label} onChange={(e) => setLabel(e.target.value)} placeholder={t("新的一家，例：張家")} maxLength={40} onKeyDown={(e) => { if (isEnter(e)) add(); }} />
+        <input value={label} onChange={(e) => setLabel(e.target.value)} placeholder={t("新的一家，例：陳家")} maxLength={40} onKeyDown={(e) => { if (isEnter(e)) add(); }} />
         <button type="button" className="btn primary" onClick={add} disabled={busy || !label.trim()}>{t("＋ 新增")}</button>
       </div>
     </div>
