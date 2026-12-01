@@ -836,6 +836,7 @@ const en: Record<string, string> = {
   "查證日期": "Checked on",
   "為什麼／條件": "Why / conditions",
   "珍奶": "Bubble tea",
+  "薰衣草": "Lavender",
   "省 {n}%": "{n}% shorter",
   "看 {label}": "View {label}",
   "看全部地點": "Show all places",

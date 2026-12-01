@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import { t } from "./i18n";
 
 const INK = "#1b2740", RED = "#e9573f", YELLOW = "#ffd257", BLUE = "#7cc4e8", PINK = "#ffab98", GREEN = "#7ccf9b", BROWN = "#c98a5b", WHITE = "#fff";
+const PURPLE = "#b9a4ea";
 const BUTTER = "#ffe7a8", SKY = "#cfe8f7", MINT = "#d3f0df", ROSE = "#ffdcd4", LILAC = "#e4dcfb";
 
 /** Two eyes, cheeks and a smile, centred on (x, y). */
@@ -215,6 +216,17 @@ export const TRIP_ICONS: TripIconDef[] = [
       <rect x="158" y="170" width="196" height="32" rx="16" fill={WHITE} />
       <g stroke="none" fill={INK}><circle cx="222" cy="378" r="11" /><circle cx="256" cy="386" r="11" /><circle cx="290" cy="378" r="11" /><circle cx="238" cy="354" r="11" /><circle cx="276" cy="356" r="11" /></g>
       <Face x={256} y={272} gap={24} />
+    </>
+  ) },
+  { id: "lavender", label: t("薰衣草"), tile: SKY, art: (
+    <>
+      <circle cx="256" cy="208" r="70" fill={YELLOW} />
+      <Face x={256} y={186} gap={24} />
+      <ellipse cx="158" cy="246" rx="16" ry="48" fill={GREEN} />
+      <rect x="332" y="246" width="42" height="48" rx="6" fill={WHITE} /><path d="M324 250 L353 222 L382 250 Z" fill={RED} />
+      <path d="M112 398 Q112 262 256 262 Q400 262 400 398 Z" fill={PURPLE} />
+      <g fill="#d9cdf7" stroke="none"><path d="M256 262 L130 398 H166 Z" /><path d="M256 262 L202 398 H238 Z" /><path d="M256 262 L274 398 H310 Z" /><path d="M256 262 L346 398 H382 Z" /></g>
+      <path d="M112 398 Q112 262 256 262 Q400 262 400 398 Z" fill="none" />
     </>
   ) },
 ];

@@ -17,7 +17,7 @@ export function setBackdropOn(on: boolean) {
 }
 export const useBackdropOn = () => useSyncExternalStore((f) => { subs.add(f); return () => subs.delete(f); }, read);
 
-export type Scene = "sky" | "snow" | "sakura" | "fuji" | "sea" | "lantern" | "hills";
+export type Scene = "sky" | "snow" | "sakura" | "fuji" | "sea" | "lantern" | "hills" | "lavender";
 /** Which little landscape fits this trip: the place first, then the picture the admin chose, then the season. */
 export function sceneFor(trip: Pick<Trip, "name" | "place" | "start_date" | "settings"> | null): Scene {
   if (!trip) return "sky";
@@ -31,6 +31,7 @@ export function sceneFor(trip: Pick<Trip, "name" | "place" | "start_date" | "set
     return "fuji";
   }
   if (/台灣|臺灣|台北|臺北|台中|台南|高雄|花蓮|taiwan/.test(text) || icon === "boba") return "lantern";
+  if (/普羅旺斯|南法|薰衣草|provence|lavender/.test(text) || icon === "lavender") return "lavender";
   if (icon === "tent" || icon === "mountain") return "hills";
   return "sky";
 }
@@ -142,6 +143,10 @@ const Mountains = ({ snowy }: { snowy: boolean }) => (
   </Across>
 );
 const Hills = ({ fill }: { fill: string }) => <Across><path className="bd-o" fill={fill} d="M-10 240 Q110 110 230 190 Q300 140 410 180 L420 190 V320 H-10 Z" /></Across>;
+/** Rows of lavender across the bottom of the screen, the far row paler than the near one. */
+const LavenderRows = () => <>{[0, 1, 2].map((r) => (
+  <path key={r} className="bd-o" fill={["#d3c6f5", "#b9a4ea", "#a98be8"][r]} d={`M${LEFT - 28 + r * 14} ${800 + r * 26}${" q14 -30 28 0".repeat(60)} V880 H${LEFT - 28} Z`} />
+))}</>;
 /** Things drifting down (or up) the whole screen, spread over the whole width. */
 const scatter = (n: number, cls: string, base: number, draw: (i: number) => React.ReactNode) => Array.from({ length: n }, (_, i) => (
   <g key={i} className={cls} style={{ animationDuration: `${base + (i % 5) * (base / 4)}s`, animationDelay: `${-(i * (base / 7.5))}s` }} transform={`translate(${LEFT + ((i * 127) % WIDTH)} 0)`}>{draw(i)}</g>
@@ -174,6 +179,7 @@ export function Art({ scene, phase = "day", season = "summer", weather = null, c
       {scene === "sky" && <Plane />}
       {mountains && <><Mountains snowy={season === "winter" || season === "autumn"} /><Floor fill={cold ? "#f3f7fa" : GRASS[season]} /></>}
       {(scene === "lantern" || scene === "hills") && <><Hills fill={season === "autumn" ? "#e8dcae" : "#cfe9d8"} /><Floor fill={season === "autumn" ? "#e8dcae" : "#cfe9d8"} /></>}
+      {scene === "lavender" && <><Hills fill={season === "autumn" ? "#e8dcae" : "#cfe9d8"} /><Floor fill="#e9e2fb" /><LavenderRows /></>}
       {scene === "sea" && (
         <g transform={GROUND}>
           <g className="bd-bob" transform="translate(236 96)">
@@ -200,6 +206,7 @@ export function Art({ scene, phase = "day", season = "summer", weather = null, c
         : snowing ? scatter(64, "bd-fall", 22, (i) => <circle className="bd-o" r={2.6 + (i % 3)} fill="#fff" />)
         : season === "spring" ? scatter(30, "bd-fall", 24, (i) => <ellipse className="bd-o bd-spin" rx={4 + (i % 2)} ry="2.8" fill="#ffc2d1" />)
         : season === "autumn" ? scatter(30, "bd-fall", 20, (i) => <path className="bd-o bd-spin" fill={i % 2 ? "#f2a65a" : "#e9573f"} d="M0 -6 Q6 0 0 7 Q-6 0 0 -6 Z" />)
+        : scene === "lavender" ? scatter(18, "bd-fall", 28, (i) => <ellipse className="bd-o bd-spin" rx={3.4 + (i % 2)} ry="2.4" fill="#b9a4ea" />)
         : null}
     </>
   );
