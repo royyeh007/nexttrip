@@ -1193,11 +1193,11 @@ h1,h2,h3,.card .n,.ovtitle{text-wrap:balance}
 /* 其他沒有卡片襯底的字（日期那一行、說明文字、頁首的日期和路線）：字的周圍加一圈頁面底色的光暈 */
 .dayhead .meta,.dayhead .note,main > .note,.othersown,.eyebrow,.route,.splitfoot,.toolbar,.pick .note{text-shadow:0 0 3px var(--paper),0 0 6px var(--paper),0 0 10px var(--paper)}
 .dayhead h2,.titlerow h1{text-shadow:0 0 6px var(--paper),0 0 12px var(--paper)}
-/* 「其他資訊」的內文是一整頁直接寫在底色上的字，晚上背景變深藍時幾乎看不到：整篇墊一塊和頁面同色、幾乎不透明的底。
-   頁名、修改時間那兩行也沒有襯底，加同樣的光暈。 */
-article.info{background:color-mix(in srgb,var(--paper) 93%,transparent);border-radius:14px;padding:12px 14px;margin-inline:-8px}
+/* 「其他資訊」的內文是一整頁直接寫在底色上的字，晚上背景變深藍時幾乎看不到：整篇墊一塊和頁面同色的半透明底，
+   背景還透得出來；字的周圍再加一圈光暈，底淡一點也看得清楚。頁名、修改時間那兩行也沒有襯底，加同樣的光暈。 */
+article.info{background:color-mix(in srgb,var(--paper) 68%,transparent);border-radius:14px;padding:12px 14px;margin-inline:-8px;text-shadow:0 0 2px var(--paper),0 0 5px var(--paper),0 0 9px var(--paper)}
 .infohead,.infometa{text-shadow:0 0 3px var(--paper),0 0 6px var(--paper),0 0 10px var(--paper)}
-@media print{article.info{background:none;padding:0;margin-inline:0}}
+@media print{article.info{background:none;padding:0;margin-inline:0;text-shadow:none}}
 /* ---- 交通可以直接點開來改；兩站之間沒有交通的地方有「＋ 加交通」 ---- */
 .leg .legrow{display:flex;align-items:center;gap:8px}
 .legedit{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:8px;flex:1 1 auto;min-width:0;border-radius:8px}
